@@ -1,6 +1,6 @@
-# oxmysql compatibility placeholder
+# oxmysql (Kora compatibility shim)
 
-A content-free resource named `oxmysql` so stock resources that do
+Kora compatibility shim for scripts that expect `oxmysql`: a content-free resource named `oxmysql` so stock resources that do
 `dependencies { 'oxmysql' }`, `server_scripts { '@oxmysql/lib/MySQL.lua' }` or
 `lib.checkDependency('oxmysql', '2.7.3')` (for example ox_inventory) work on top
 of kora_sql. It is a compatibility placeholder, not affiliated with Overextended.
@@ -8,9 +8,9 @@ of kora_sql. It is a compatibility placeholder, not affiliated with Overextended
 VM, so there is one implementation. Exports (`exports.oxmysql:*`) are still served by
 kora_sql's `server/compat/oxmysql.lua`; this resource registers none.
 
-## Deploy
+## Requirements and installation
 
-Copy this folder to `resources/[compat]/oxmysql`. Ensure order:
+Requires `kora_sql`. New Kora resources use `Kora.sql` directly; the [Kora installer](https://github.com/KoraFiveM/kora-installer) / [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe) installs this shim only when needed. Manually, copy this folder to `resources/[compat]/oxmysql`. Ensure order:
 
 ```
 ensure kora_lib
@@ -63,3 +63,7 @@ Ad-hoc `MySQL.*` calls (everything ox_inventory does) run directly through the e
 and never enter kora_sql's write-coalescing queue, which only serves the explicit
 `Kora.sql.enqueue*` API. So DDL and inventory saves cannot be delayed past
 `txAdmin:events:serverShuttingDown`, `scheduledRestart` or `onResourceStop`.
+
+## Licence
+
+See [LICENSE](LICENSE).
